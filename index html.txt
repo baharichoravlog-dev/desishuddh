@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Desishuddh | भारतीय स्वाद</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#6b0f26;           /* गहरा मैरून */
+      --brand-2:#b88a52;         /* सुनहरा */
+      --bg:#f3ecd9;              /* हल्का क्रीम */
+      --text:#2b1a18;            /* ब्राउनिश टेक्स्ट */
+      --muted:#8a6f6a;
+      --card:#fff7eb;
+      --shadow:0 8px 24px rgba(0,0,0,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto; color:var(--text); background:var(--bg)}
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 16px}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid #e7dcc7}
+    .nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.5px}
+    .brand .dot{width:10px; height:10px; border-radius:50%; background:var(--brand)}
+    .brand small{font-weight:600; color:var(--brand)}
+    .nav-icons{display:flex; gap:16px; align-items:center}
+    .icon-btn{width:38px; height:38px; border-radius:50%; display:grid; place-items:center; border:1px solid #e0d5c1; background:#fff6ea; cursor:pointer}
+    .desktop-links{display:flex; gap:22px; align-items:center}
+    .desktop-links a{font-weight:500}
+    .hamburger{display:none; border:none; background:transparent; font-size:24px;}
+
+    /* Drawer */
+    .drawer{position:fixed; inset:0; display:none}
+    .drawer.open{display:block}
+    .drawer .backdrop{position:absolute; inset:0; background:rgba(0,0,0,.35)}
+    .drawer .panel{position:absolute; left:0; top:0; bottom:0; width:84%; max-width:360px; background:var(--bg); padding:18px; overflow:auto; box-shadow:var(--shadow)}
+    .drawer .menu a{display:block; padding:14px 6px; border-bottom:1px solid #eadfc9}
+
+    /* Hero */
+    .hero{background:linear-gradient(180deg,#f5ead4, #eadfc9); border-bottom:1px solid #e7dcc7}
+    .hero .wrap{display:grid; grid-template-columns:1.2fr .8fr; gap:20px; align-items:center}
+    .badge{display:inline-flex; gap:8px; align-items:center; background:#fff; border:1px dashed var(--brand-2); color:var(--brand); padding:8px 12px; border-radius:999px; font-weight:600}
+    .offer{background:var(--card); padding:18px; border-radius:var(--radius); box-shadow:var(--shadow); border:1px solid #efd8b9}
+    .offer h1{margin:8px 0 4px; font-size:32px}
+    .offer p{margin:6px 0; color:var(--muted)}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:999px; border:none; cursor:pointer; font-weight:600}
+    .btn.primary{background:var(--brand); color:#fff}
+    .btn.ghost{background:#fff; border:1px solid #ecd4b7}
+    .dots{display:flex; gap:10px; padding:14px 0}
+    .dotx{width:8px; height:8px; border-radius:50%; background:#d9c9ad}
+    .dotx.active{background:var(--brand)}
+    .hero-img{aspect-ratio:16/10; background:url('https://images.unsplash.com/photo-1604908554049-1f5e4b0bdc12?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat; border-radius:var(--radius); box-shadow:var(--shadow); border:1px solid #eed8b8}
+
+    /* Section Title */
+    .section-title{font-size:32px; margin:26px 0 12px}
+
+    /* Products */
+    .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+    .card{background:#fff; border-radius:24px; border:1px solid #ecdac1; overflow:hidden; box-shadow:var(--shadow)}
+    .card .img{aspect-ratio:4/5; background:url('https://images.unsplash.com/photo-1599487488170-d11ec9c07254?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat}
+    .card.alt .img{background-image:url('https://images.unsplash.com/photo-1604908177159-8b0ced4ef95c?q=80&w=1200&auto=format&fit=crop')}
+    .card .body{padding:14px 16px}
+    .price{display:flex; gap:12px; align-items:center}
+    .price s{color:#8f7b77}
+    .price .now{font-weight:700}
+    .sale{position:absolute; left:12px; top:12px; background:var(--brand); color:#fff; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:600}
+    .relative{position:relative}
+    .add{margin:12px 0 6px}
+
+    /* Footer */
+    footer{margin:36px 0 80px; color:var(--muted)}
+    footer .links{display:grid; gap:10px}
+
+    /* Login modal */
+    .modal{position:fixed; inset:0; display:none}
+    .modal.show{display:grid; place-items:center}
+    .modal .sheet{width:92%; max-width:420px; background:var(--bg); border:1px solid #eadfc9; border-radius:22px; padding:22px; box-shadow:var(--shadow)}
+    .field{display:grid; gap:6px; margin:10px 0}
+    .input{padding:12px 14px; border-radius:12px; border:1px solid #e1d5c1; background:#fff}
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .desktop-links{display:none}
+      .hamburger{display:block}
+      .hero .wrap{grid-template-columns:1fr;}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <button class="hamburger" aria-label="Menu" id="openDrawer">☰</button>
+      <a class="brand" href="#home" aria-label="Desishuddh Home">
+        <span class="dot" aria-hidden="true"></span>
+        <span>DESI<strong>SHUDDH</strong></span>
+        <small>स्वाद</small>
+      </a>
+      <nav class="desktop-links" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#orders">Orders</a>
+        <a href="#track">Track your order</a>
+        <a href="#products">Products</a>
+        <a href="#about">About us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-icons">
+        <button class="icon-btn" title="Search" aria-label="Search">🔎</button>
+        <button class="icon-btn" title="Account" aria-label="Account" id="openLogin">👤</button>
+        <button class="icon-btn" title="Cart" aria-label="Cart" onclick="alert('कार्ट में 0 आइटम हैं (डेमो)')">🧺</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drawer (Mobile) -->
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="backdrop" id="closeDrawer"></div>
+    <div class="panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:8px; border-bottom:1px solid #eadfc9">
+        <div class="brand"><span class="dot"></span><span>DESISHUDDH</span><small>स्वाद</small></div>
+        <button class="icon-btn" id="closeDrawerTop" aria-label="Close">✕</button>
+      </div>
+      <nav class="menu" style="margin-top:6px">
+        <a href="#home" onclick="toggleDrawer(false)">Home</a>
+        <a href="#orders" onclick="toggleDrawer(false)">Orders</a>
+        <a href="#track" onclick="toggleDrawer(false)">Track your order</a>
+        <a href="#products" onclick="toggleDrawer(false)">Products</a>
+        <a href="#return" onclick="toggleDrawer(false)">Return Policy</a>
+        <a href="#about" onclick="toggleDrawer(false)">About us</a>
+        <a href="#contact" onclick="toggleDrawer(false)">Contact us</a>
+        <a href="#shipping" onclick="toggleDrawer(false)">Shipping Policy</a>
+        <a href="#terms" onclick="toggleDrawer(false)">Terms of Service</a>
+        <a href="#login" onclick="toggleDrawer(false); openLogin()">Log in</a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container" style="padding:18px 16px 24px">
+      <div class="wrap">
+        <div class="offer">
+          <span class="badge">🇮🇳 Independence Day Offer • 25% OFF</span>
+          <h1>असली परम्परागत स्वाद – <span style="color:var(--brand)">Desishuddh</span> थेकुआ</h1>
+          <p>कोड <b>INDIA</b> प्रयोग करें। अभी ऑर्डर करें और घर बैठे बिहार/झारखण्ड का स्वाद पाएँ।</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px">
+            <button class="btn primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">अभी खरीदें</button>
+            <button class="btn ghost" onclick="alert('डेमो बैनर • यह एक स्टैटिक प्रीव्यू है')">Order Now</button>
+          </div>
+          <div class="dots" aria-label="slides">
+            <span class="dotx active"></span><span class="dotx"></span><span class="dotx"></span><span class="dotx"></span>
+          </div>
+        </div>
+        <div class="hero-img" role="img" aria-label="Thekua फोटो (डेमो)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="container" style="padding:18px 0 0">
+    <h2 class="section-title">Our Products</h2>
+    <div class="grid">
+      <!-- Card 1 -->
+      <article class="card relative" aria-labelledby="p1-title">
+        <span class="sale">Sale</span>
+        <div class="img" aria-hidden="true"></div>
+        <div class="body">
+          <h3 id="p1-title" style="margin:6px 0 8px">Traditional Thekua</h3>
+          <div class="price">
+            <s>Rs. 599.00</s>
+            <span class="now">Rs. 299.00</span>
+          </div>
+          <div class="add">
+            <button class="btn primary" onclick="addToCart('Traditional Thekua')">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card alt relative" aria-labelledby="p2-title">
+        <span class="sale">Sale</span>
+        <div class="img" aria-hidden="true"></div>
+        <div class="body">
+          <h3 id="p2-title" style="margin:6px 0 8px">Jaggery Thekua</h3>
+          <div class="price">
+            <s>Rs. 599.00</s>
+            <span class="now">Rs. 299.00</span>
+          </div>
+          <div class="add">
+            <button class="btn primary" onclick="addToCart('Jaggery Thekua')">Add to cart</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Info blocks -->
+  <section class="container" style="margin-top:24px">
+    <div class="offer" style="display:grid; gap:10px">
+      <h3 style="margin:0">क्यों चुनें Desishuddh?</h3>
+      <ul style="margin:0 0 0 18px; line-height:1.9">
+        <li>परम्परागत रेसिपी • शुद्ध सामग्री</li>
+        <li>पूरे भारत में होम डिलीवरी</li>
+        <li>कस्टमर सपोर्ट और ऑर्डर ट्रैकिंग</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="container">
+    <div class="links">
+      <a href="#orders">Orders</a>
+      <a href="#track">Track your order</a>
+      <a href="#return">Return Policy</a>
+      <a href="#about">About us</a>
+      <a href="#contact">Contact us</a>
+      <a href="#shipping">Shipping Policy</a>
+      <a href="#terms">Terms of Service</a>
+      <small>© <span id="yr"></span> Desishuddh</small>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal" aria-hidden="true" role="dialog" aria-label="Login">
+    <div class="sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
+        <h3 style="margin:0">Login</h3>
+        <button class="icon-btn" onclick="closeLogin()">✕</button>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('डेमो लॉगिन सफल।'); closeLogin();">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" class="input" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="pwd">Password</label>
+          <input id="pwd" class="input" type="password" required placeholder="••••••••" />
+        </div>
+        <a href="#" style="color:var(--brand); font-weight:600">Forgot your password?</a>
+        <div style="height:10px"></div>
+        <button class="btn primary" type="submit" style="width:100%">Sign in</button>
+        <div style="text-align:center; margin-top:10px">
+          <a href="#" onclick="alert('डेमो: Create account स्क्रीन'); return false;" style="color:var(--brand); font-weight:600">Create account</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Drawer handlers
+    const drawer = document.getElementById('drawer');
+    const openDrawerBtn = document.getElementById('openDrawer');
+    const closeDrawer = document.getElementById('closeDrawer');
+    const closeDrawerTop = document.getElementById('closeDrawerTop');
+    function toggleDrawer(show){ drawer.classList.toggle('open', show); drawer.setAttribute('aria-hidden', !show) }
+    openDrawerBtn.addEventListener('click', ()=> toggleDrawer(true));
+    closeDrawer.addEventListener('click', ()=> toggleDrawer(false));
+    closeDrawerTop.addEventListener('click', ()=> toggleDrawer(false));
+
+    // Cart (demo)
+    function addToCart(name){
+      alert(name + ' कार्ट में जोड़ा गया (डेमो)');
+    }
+    window.addToCart = addToCart;
+
+    // Login modal
+    const loginModal = document.getElementById('loginModal');
+    function openLogin(){ loginModal.classList.add('show'); loginModal.setAttribute('aria-hidden','false'); }
+    function closeLogin(){ loginModal.classList.remove('show'); loginModal.setAttribute('aria-hidden','true'); }
+    document.getElementById('openLogin').addEventListener('click', openLogin);
+    window.openLogin = openLogin; window.closeLogin = closeLogin;
+  </script>
+</body>
+</html>
